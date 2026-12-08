@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tent Play | A new immersive play by Julia Proctor</title>
-  <link rel="icon" type="image/png" href="./images/drop-of-blood.png">
-<meta name="description" content="Tent Play is an immersive, clown-inspired new play by Julia Proctor following five women from puberty through menopause. June 4–19, 2027, New York City.">
+<link rel="icon" type="image/png" href="./images/drop-of-blood.png">
+<meta name="description" content="Tent Play is an immersive, clown-inspired new play by Julia Proctor following five women from puberty through menopause. June 11–27, 2027 at The Gural Theater, A.R.T./New York Theaters, as part of Project Y's WIT Festival.">
 <meta property="og:title" content="Tent Play">
-<meta property="og:description" content="In this tent, we are all women and we are all welcome. June 4–19, 2027, NYC.">
+<meta property="og:description" content="In this tent, we are all women and we are all welcome. June 11–27, 2027, NYC.">
 <meta property="og:image" content="images/production/photo-01.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛺</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -29,7 +28,7 @@ p{max-width:62ch}
 
 nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:2px solid var(--yellow)}
 nav .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
-nav b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.4rem;color:var(--yellow);letter-spacing:.03em;text-decoration:none}
+nav b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.4rem;color:var(--yellow);letter-spacing:.03em}
 nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem;font-weight:600}
 nav ul a{text-decoration:none}
 nav ul a:hover{color:var(--yellow)}
@@ -43,6 +42,8 @@ nav ul a:hover{color:var(--yellow)}
 .facts{display:flex;gap:2rem;flex-wrap:wrap;margin:1.5rem 0 2rem;font-weight:600}
 .facts div{border-left:4px solid var(--yellow);padding-left:.8rem}
 .facts small{display:block;font-weight:400;opacity:.85}
+.facts a{text-decoration-thickness:2px;text-underline-offset:3px}
+.facts a:hover{color:var(--yellow)}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.8rem 1.4rem;font:700 1rem 'Archivo',sans-serif;text-decoration:none;border:3px solid var(--yellow);border-radius:999px}
 .btn.fill{background:var(--yellow);color:var(--maroon)}
@@ -50,6 +51,7 @@ nav ul a:hover{color:var(--yellow)}
 
 .yellow{background:var(--yellow);color:var(--ink)}
 .yellow h2{color:var(--maroon)}
+.yellow a:not(.btn){color:var(--maroon);font-weight:700}
 .invite{font-family:'Anton',sans-serif;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.05;text-transform:uppercase;color:var(--maroon);margin:1.5rem 0 0;max-width:22ch}
 
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2rem}
@@ -57,13 +59,25 @@ nav ul a:hover{color:var(--yellow)}
 .games h3{font-size:1.7rem;color:var(--yellow);margin-bottom:.5rem}
 .games p{margin:0;font-size:1rem}
 
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.75rem}
+.venue{margin:1.5rem 0;padding:1.1rem 1.25rem;border:3px solid var(--maroon);max-width:620px;font-weight:600}
+.venue small{display:block;font-weight:400;margin-top:.35rem}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.75rem;color:var(--cream)}
 .team figure{margin:0}
 .team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28%;background:var(--deep);filter:grayscale(1);display:block}
-.team h3{font-size:1.6rem;color:var(--maroon);margin:.8rem 0 .2rem}
+.team h3{font-size:1.6rem;color:var(--yellow);margin:.8rem 0 .2rem}
 .team p{margin:0;font-size:.95rem;font-weight:600}
-.bio{margin-top:2.5rem;border-top:3px solid var(--maroon);padding-top:1.25rem}
+.team .join{display:flex;flex-direction:column;justify-content:center;aspect-ratio:1;border:3px dashed var(--yellow);border-radius:28%;padding:1rem;text-align:center}
+.team .join h3{margin:0 0 .4rem}
+.team .join a{font-weight:700}
+.bio{margin-top:2.5rem;border-top:3px solid var(--yellow);padding-top:1.25rem}
+.bio h3{font-size:2rem;color:var(--yellow);margin-bottom:.6rem}
 
+.progress{max-width:620px;margin:1.5rem 0 2rem}
+.bar{height:22px;border-radius:999px;background:rgba(255,246,214,.3);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow);border-radius:999px}
+.progress p{margin:.5rem 0 0;font-weight:600}
+.progress small{display:block;font-weight:400;opacity:.85}
 .tiers{list-style:none;padding:0;margin:1.5rem 0 2rem;max-width:520px}
 .tiers li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid rgba(255,246,214,.35);font-weight:600}
 .tiers span:last-child{color:var(--yellow);white-space:nowrap}
@@ -72,7 +86,9 @@ nav ul a:hover{color:var(--yellow)}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--deep);display:block}
 
 footer{background:var(--deep);padding:2.5rem 0;font-size:1rem}
-footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wrap}
+footer .wrap{display:flex;gap:1.5rem 3rem;justify-content:space-between;flex-wrap:wrap}
+footer h3{font-size:2rem;color:var(--yellow);margin-bottom:.5rem}
+footer address{font-style:normal}
 </style>
 </head>
 <body>
@@ -97,8 +113,8 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
     <p class="tag">An immersive, heartfelt theatre-clown-experience-show-celebration.</p>
     <p class="by">A new play by Julia Proctor</p>
     <div class="facts">
-      <div>June 4–19, 2027<small>12 performances over three weekends</small></div>
-      <div>New York City<small>Venue to be announced</small></div>
+      <div>June 11–27, 2027<small>5–6 performances over three weeks</small></div>
+      <div><a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater</a><small>A.R.T./New York Theaters, 503 W 53rd St</small></div>
       <div>$20–$40<small>Tiered, affordable tickets</small></div>
     </div>
     <div class="btns">
@@ -128,16 +144,22 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
       <div><h3>The Egg of Guilt</h3><p>Help deliver the egg as a character labors and births her emotional baggage.</p></div>
       <div><h3>Chanting Hemorrhoids</h3><p>Join the chorus. Yes, really.</p></div>
     </div>
-    <p style="margin-top:2.5rem">After every performance, stay for drinks in the lobby. We'll also host post-show talkbacks, a panel with medical professionals on perimenopause, and talking circles for building community near you.</p>
+    <p style="margin-top:2.5rem">After every performance, stay for drinks in the lobby. We’ll also host post-show talkbacks, a panel with medical professionals on perimenopause, and talking circles for building community near you.</p>
   </div>
 </section>
 
 <section id="tickets" class="yellow">
   <div class="wrap">
     <h2>Tickets</h2>
-    <p><strong>June 4–19, 2027, New York City.</strong> 12 performances over three weekends. Tiered pricing from $20 to $40. Venue and on-sale date to be announced.</p>
-    <div class="btns" style="margin-top:1.5rem">
+    <p><strong>June 11–27, 2027.</strong> 5–6 performances over three weeks, in the round, for 500+ audience members in total. Tiered pricing from $20 to $40. On-sale date to be announced.</p>
+    <div class="venue">
+      <a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater at A.R.T./New York Theaters</a><br>
+      503 West 53rd Street, New York, NY
+      <small>Presented as part of <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y Theatre Company’s</a> Women in Theatre (WIT) Festival.</small>
+    </div>
+    <div class="btns">
       <a class="btn" style="background:var(--maroon);color:var(--yellow);border-color:var(--maroon)" href="#contact">Join the mailing list</a>
+      <a class="btn" style="border-color:var(--maroon);color:var(--maroon)" href="https://www.projectytheatre.com/" target="_blank" rel="noopener">WIT Festival at Project Y</a>
     </div>
   </div>
 </section>
@@ -145,17 +167,18 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
 <section id="team">
   <div class="wrap">
     <h2>Team</h2>
-    <div class="team" style="color:var(--cream)">
-      <figure><img src="images/julia-proctor.jpg" alt="Julia Proctor" loading="lazy"><h3 style="color:var(--yellow)">Julia Proctor</h3><p>Playwright &amp; Producer</p></figure>
-      <figure><img src="images/char-jones.jpg" alt="Char Jones" loading="lazy"><h3 style="color:var(--yellow)">Char Jones</h3><p>Creative Producer</p></figure>
-      <figure><img src="images/emma-simon.jpg" alt="Emma Simon" loading="lazy"><h3 style="color:var(--yellow)">Emma Simon</h3><p>Associate Producer</p></figure>
-      <figure><img src="images/mia-goldammer.jpg" alt="Mia Goldammer" loading="lazy"><h3 style="color:var(--yellow)">Mia Goldammer</h3><p>Associate Producer</p></figure>
-      <figure><img src="images/cece-lebowe.jpg" alt="Cece Lebowe" loading="lazy"><h3 style="color:var(--yellow)">Cece Lebowe</h3><p>Associate Producer</p></figure>
-      <figure><img src="images/headshot-06.jpg" alt="Sixth team member" loading="lazy"><h3 style="color:var(--yellow)">NAME HERE</h3><p>ROLE HERE</p></figure>
+    <div class="team">
+      <figure><img src="images/julia-proctor.jpg" alt="Julia Proctor" loading="lazy"><h3>Julia Proctor</h3><p>Playwright &amp; Producer</p></figure>
+      <figure><img src="images/alex-keegan.jpg" alt="Alex Keegan" loading="lazy"><h3>Alex Keegan</h3><p>Director</p></figure>
+      <figure><img src="images/char-jones.jpg" alt="Char Jones" loading="lazy"><h3>Char Jones</h3><p>Creative Producer</p></figure>
+      <figure><img src="images/emma-simon.jpg" alt="Emma Simon" loading="lazy"><h3>Emma Simon</h3><p>Associate Producer</p></figure>
+      <figure><img src="images/mia-goldammer.jpg" alt="Mia Goldammer" loading="lazy"><h3>Mia Goldammer</h3><p>Associate Producer</p></figure>
+      <figure><img src="images/cece-lebowe.jpg" alt="Cece Lebowe" loading="lazy"><h3>Cece Lebowe</h3><p>Associate Producer</p></figure>
+      <figure><div class="join"><h3>Want to join us?</h3><a href="#contact">Get in touch</a></div></figure>
     </div>
-    <div class="bio" style="border-color:var(--yellow)">
-      <h3 style="font-size:2rem;color:var(--yellow);margin-bottom:.6rem">About Julia Proctor</h3>
-      <p>Founding Director of Clown Gym, NYU Tisch Drama faculty member, and co-founding producer of PhysFestNYC. Julia is an accomplished theatrical clown, director, performer, educator, and community builder. Tent Play is her first scripted play, bringing together more than a decade of experience creating ensemble-driven, audience-centered theatre.</p>
+    <div class="bio">
+      <h3>About Julia Proctor</h3>
+      <p>Founding Director of <a href="CLOWN_GYM_LINK_HERE">Clown Gym</a>, NYU Tisch Drama faculty member, and co-founding producer of PhysFestNYC. Her work explores theatrical clown, physical comedy, and the possibilities of playful, participatory performance. Tent Play is her first scripted play, bringing together more than a decade of experience creating ensemble-driven, audience-centered theatre. She is a mother, a clown, a teacher, an artist, a writer, and a woman.</p>
       <a class="btn" href="CLOWN_GYM_LINK_HERE">Visit Clown Gym</a>
     </div>
   </div>
@@ -164,9 +187,9 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
 <section id="history" class="yellow">
   <div class="wrap">
     <h2>Development</h2>
-    <p><strong>Summer 2026:</strong> A sold-out first-draft public reading, directed by Justine Williams as part of Project Y's Women in Theatre Festival.</p>
-    <p><strong>January 2027:</strong> A week-long script development workshop with a director, five actors, a stage manager, and a dramaturg.</p>
-    <p><strong>June 2027:</strong> An Equity showcase production with five actors plus a swing and a full design team.</p>
+    <p><strong>Summer 2026:</strong> A sold-out first-draft public reading, directed by Justine Williams as part of <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y’s</a> Women in Theatre Festival.</p>
+    <p><strong>January 2027:</strong> A week-long script development workshop to deepen the script, explore the characters, and refine the physical comedy and audience participation.</p>
+    <p><strong>June 11–27, 2027:</strong> The first full-scale run, as part of Project Y’s WIT Festival at The Gural Theater: six performers, in the round, with a full design team.</p>
   </div>
 </section>
 
@@ -174,6 +197,10 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
   <div class="wrap">
     <h2>Help us build the tent</h2>
     <p>The reading and the workshop are fully funded. Your gift helps make the June 2027 run happen. Donors receive perks including seats and merch.</p>
+    <div class="progress">
+      <div class="bar" role="progressbar" aria-label="June 2027 run fundraising" aria-valuemin="0" aria-valuemax="30025" aria-valuenow="4436"><i style="width:14.8%"></i></div>
+      <p>$4,436 raised of $30,025 needed to greenlight the June run<small>More helps us make it even better. Any amount counts.</small></p>
+    </div>
     <ul class="tiers">
       <li><span>Executive Producer</span><span>$5,000–$10,000+</span></li>
       <li><span>Associate Producer</span><span>$2,000–$4,999</span></li>
@@ -182,7 +209,7 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
       <li><span>Friend of the Show</span><span>$25–$99</span></li>
     </ul>
     <div class="btns"><a class="btn fill" href="DONATE_LINK_HERE">Donate</a></div>
-    <p style="margin-top:1.5rem">Can't give? We need volunteers, ushers, and coordinators, and we're still seeking a few key creatives. Email us, follow <a href="https://www.instagram.com/tent.play/">@tent.play</a>, and spread the word.</p>
+    <p style="margin-top:1.5rem">Can’t give? We need volunteers, ushers, and coordinators, and we’re still seeking a few key creatives. Email Julia or Char, follow <a href="https://www.instagram.com/tent.play/">@tent.play</a>, share the link, and learn about our period equity work with our community engagement team.</p>
   </div>
 </section>
 
@@ -207,9 +234,24 @@ footer .wrap{display:flex;gap:1.5rem;justify-content:space-between;flex-wrap:wra
 <footer id="contact">
   <div class="wrap">
     <div>
-      <h3 style="font-size:2rem;color:var(--yellow);margin-bottom:.5rem">Contact</h3>
+      <h3>Contact</h3>
       <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a><br>
       <a href="https://www.instagram.com/tent.play/">@tent.play</a>
+    </div>
+    <div>
+      <h3>Venue</h3>
+      <address>
+        <a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater at A.R.T./New York Theaters</a><br>
+        503 West 53rd Street, New York, NY
+      </address>
+    </div>
+    <div>
+      <h3>Presented with</h3>
+      <address>
+        <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y Theatre Company</a><br>
+        520 8th Avenue, Suite 353<br>
+        New York, NY 10018
+      </address>
     </div>
     <div>Tent Play &copy; 2027 Julia Proctor</div>
   </div>
