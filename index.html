@@ -91,8 +91,8 @@ h2{font-size:clamp(3rem,9vw,5.5rem);color:var(--cherry);margin-bottom:1.75rem;di
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
 @media (max-width:620px){.team{grid-template-columns:repeat(2,1fr);gap:1rem}.team h3{font-size:1.5rem}}
 .team figure{margin:0}
-.team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:30%;background:var(--blush);border:4px solid var(--cherry);display:block}
-.team figure:nth-child(odd) img{border-radius:50%}
+.team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:30%;background:var(--blush);border:4px solid var(--cherry);filter:grayscale(1);display:block}
+.team img:hover{filter:none}
 .team h3{font-size:2rem;color:var(--cherry);margin:.7rem 0 .1rem}
 .team p{margin:0;font-size:1.1rem}
 .team .join{display:flex;flex-direction:column;justify-content:center;aspect-ratio:1;border:4px dashed var(--cherry);border-radius:50%;padding:1rem;text-align:center}
