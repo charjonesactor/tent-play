@@ -11,161 +11,186 @@
 <meta property="og:image" content="images/production/01.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{--maroon:#d83131;--deep:#5a000c;--yellow:#ffdd57;--cream:#fff6d6;--ink:#2a0005}
+:root{--sun:#ffd23f;--cherry:#d6173f;--pink:#ff6fa5;--blush:#ffe3ec;--ink:#3d0614}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--maroon);color:var(--cream);font:400 1.125rem/1.65 'Archivo',Arial,sans-serif}
+body{margin:0;background:var(--sun);color:var(--ink);font:400 1.3rem/1.5 'Patrick Hand','Comic Sans MS',cursive}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-h1,h2,h3{font-family:'Anton','Impact',sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
-section{padding:4.5rem 0}
-h2{font-size:clamp(2.6rem,8vw,5.5rem);color:var(--yellow);margin-bottom:1.5rem}
-p{max-width:62ch}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:'Londrina Solid','Arial Rounded MT Bold',sans-serif;font-weight:900;line-height:.95;margin:0;filter:url(#crayon)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0;scroll-margin-top:0}
+p{max-width:58ch;margin:0 0 1rem}
+h2{font-size:clamp(3rem,9vw,5.5rem);color:var(--cherry);margin-bottom:1.75rem;display:inline-block;padding-bottom:.3rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q12 0 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23ff6fa5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 12px no-repeat}
+.pink{background:var(--pink)}
+.pink h2{color:var(--sun);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q12 0 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23d6173f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.red{background:var(--cherry);color:#fff3d0}
+.red h2{color:var(--sun)}
 
-nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:2px solid var(--yellow)}
-nav .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
-nav b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.4rem;color:var(--yellow);letter-spacing:.03em}
-nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem;font-weight:600}
-nav ul a{text-decoration:none}
-nav ul a:hover{color:var(--yellow)}
+/* circle menu */
+.menu{position:fixed;top:1rem;right:1rem;z-index:20;width:72px;height:72px}
+.menu>button{position:absolute;inset:0;width:72px;height:72px;border-radius:50%;border:4px solid var(--ink);background:var(--cherry);color:var(--sun);font:900 1.25rem 'Londrina Solid',sans-serif;cursor:pointer;z-index:2;transition:transform .25s}
+.menu>button[aria-expanded=true]{transform:rotate(-12deg) scale(.92);background:var(--ink)}
+.menu a{position:absolute;top:0;right:0;width:84px;height:84px;margin:-6px;border-radius:50%;border:4px solid var(--ink);background:var(--blush);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:900 1.15rem 'Londrina Solid',sans-serif;line-height:1;opacity:0;pointer-events:none;transform:translate(0,0) scale(.3);transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.menu a:hover{background:var(--sun)}
+.menu.open a{opacity:1;pointer-events:auto}
+.menu.open a:nth-of-type(1){transform:translate(-150px,20px)}
+.menu.open a:nth-of-type(2){transform:translate(-118px,110px)}
+.menu.open a:nth-of-type(3){transform:translate(-40px,162px)}
+.menu.open a:nth-of-type(4){transform:translate(-198px,-4px) }
+.menu.open a:nth-of-type(5){transform:translate(-8px,170px);display:none}
+@media (max-width:520px){
+ .menu.open a:nth-of-type(1){transform:translate(-118px,10px)}
+ .menu.open a:nth-of-type(2){transform:translate(-92px,92px)}
+ .menu.open a:nth-of-type(3){transform:translate(-14px,134px)}
+ .menu.open a:nth-of-type(4){transform:translate(-150px,-4px)}
+ .menu a{width:76px;height:76px;margin:-2px;font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){.menu a,.menu>button{transition:none}}
 
-.hero{padding:3rem 0 4rem;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(7rem,28vw,20rem);color:var(--yellow);letter-spacing:-.01em}
-.hero h1 span{display:block}
-.hero h1 span+span{margin-top:-.08em}
-.hero .tag{font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:700;margin:1.5rem 0 .25rem;max-width:30ch}
-.hero .by{margin:0 0 1.5rem}
-.facts{display:flex;gap:2rem;flex-wrap:wrap;margin:1.5rem 0 2rem;font-weight:600}
-.facts div{border-left:4px solid var(--yellow);padding-left:.8rem}
-.facts small{display:block;font-weight:400;opacity:.85}
-.facts a{text-decoration-thickness:2px;text-underline-offset:3px}
-.facts a:hover{color:var(--yellow)}
-.btns{display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.8rem 1.4rem;font:700 1rem 'Archivo',sans-serif;text-decoration:none;border:3px solid var(--yellow);border-radius:999px}
-.btn.fill{background:var(--yellow);color:var(--maroon)}
-.btn:hover{background:var(--cream);border-color:var(--cream);color:var(--maroon)}
+/* slideshow */
+.show{position:relative;height:100vh;min-height:460px;max-height:820px;background:var(--cherry);overflow:hidden}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.show::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(61,6,20,.8),rgba(61,6,20,0) 55%)}
+.cap{position:absolute;z-index:2;left:0;right:0;bottom:1.5rem}
+.show h1{font-size:clamp(6rem,24vw,15rem);color:var(--sun);-webkit-text-stroke:3px var(--cherry);paint-order:stroke fill;display:flex;gap:.25em;flex-wrap:wrap}
+.tag{color:#fff3d0;font-size:clamp(1.2rem,2.6vw,1.6rem);margin:.5rem 0 0}
+.pp{position:absolute;z-index:3;top:1.1rem;left:1.1rem;font:inherit;font-size:1rem;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:.2rem .9rem;cursor:pointer}
 
-.yellow{background:var(--yellow);color:var(--ink)}
-.yellow h2{color:var(--maroon)}
-.yellow a:not(.btn){color:var(--maroon);font-weight:700}
-.invite{font-family:'Anton',sans-serif;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.05;text-transform:uppercase;color:var(--maroon);margin:1.5rem 0 0;max-width:22ch}
+.facts{display:flex;gap:1rem 2.5rem;flex-wrap:wrap;padding:2rem 0 1rem}
+.facts div{border-left:5px solid var(--cherry);padding-left:.8rem}
+.facts small{display:block;font-size:1.05rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin:.5rem 0 1.5rem}
+.btn{display:inline-block;padding:.5rem 1.4rem;font:900 1.3rem 'Londrina Solid',sans-serif;text-decoration:none;border:4px solid var(--cherry);border-radius:999px;color:var(--cherry);background:transparent}
+.btn.fill{background:var(--cherry);color:var(--sun)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.btn.off{cursor:default;border-style:dashed;background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.btn.off:hover{background:var(--sun);color:var(--ink)}
 
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2rem}
-.games div{border:3px solid var(--yellow);padding:1.2rem}
-.games h3{font-size:1.7rem;color:var(--yellow);margin-bottom:.5rem}
-.games p{margin:0;font-size:1rem}
+.invite{font:900 clamp(2.2rem,6vw,3.6rem)/1 'Londrina Solid',sans-serif;color:#fff3d0;margin:1.5rem 0 0;max-width:20ch;filter:url(#crayon)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin-top:2rem}
+.games div{border:4px solid var(--ink);border-radius:30px;padding:1rem 1.25rem;background:var(--sun)}
+.games div:nth-child(odd){transform:rotate(-1.5deg)}
+.games div:nth-child(even){transform:rotate(1.5deg)}
+.games h3{font-size:1.9rem;color:var(--cherry);margin-bottom:.3rem}
+.games p{margin:0;font-size:1.1rem}
 
-.venue{margin:1.5rem 0;padding:1.1rem 1.25rem;border:3px solid var(--maroon);max-width:620px;font-weight:600}
-.venue small{display:block;font-weight:400;margin-top:.35rem}
+.soon{display:inline-block;font:900 1.5rem 'Londrina Solid',sans-serif;background:var(--pink);color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:.1rem 1.1rem;transform:rotate(-3deg);margin-bottom:1rem}
+.venue{margin:1.25rem 0;padding:1rem 1.25rem;border:4px solid var(--cherry);border-radius:24px;max-width:600px}
+.venue small{display:block;margin-top:.35rem;font-size:1.05rem}
 
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;color:var(--cream)}
-@media (max-width:620px){.team{grid-template-columns:repeat(2,1fr);gap:1rem}.team h3{font-size:1.3rem}.team p{font-size:.85rem}}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+@media (max-width:620px){.team{grid-template-columns:repeat(2,1fr);gap:1rem}.team h3{font-size:1.5rem}}
 .team figure{margin:0}
-.team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28%;background:var(--deep);filter:grayscale(1);display:block}
-.team h3{font-size:1.6rem;color:var(--yellow);margin:.8rem 0 .2rem}
-.team p{margin:0;font-size:.95rem;font-weight:600}
-.team .join{display:flex;flex-direction:column;justify-content:center;aspect-ratio:1;border:3px dashed var(--yellow);border-radius:28%;padding:1rem;text-align:center}
-.team .join h3{margin:0 0 .4rem}
-.team .join a{font-weight:700}
-.bio{margin-top:2.5rem;border-top:3px solid var(--yellow);padding-top:1.25rem}
-.bio h3{font-size:2rem;color:var(--yellow);margin-bottom:.6rem}
+.team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:30%;background:var(--blush);border:4px solid var(--cherry);display:block}
+.team figure:nth-child(odd) img{border-radius:50%}
+.team h3{font-size:2rem;color:var(--cherry);margin:.7rem 0 .1rem}
+.team p{margin:0;font-size:1.1rem}
+.team .join{display:flex;flex-direction:column;justify-content:center;aspect-ratio:1;border:4px dashed var(--cherry);border-radius:50%;padding:1rem;text-align:center}
+.bio{margin-top:2.5rem;border-top:4px dotted var(--cherry);padding-top:1.25rem}
+.bio h3{font-size:2.4rem;color:var(--cherry);margin-bottom:.6rem}
 
-.progress{max-width:620px;margin:1.5rem 0 2rem}
-.bar{height:22px;border-radius:999px;background:rgba(255,246,214,.3);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--yellow);border-radius:999px}
-.progress p{margin:.5rem 0 0;font-weight:600}
-.progress small{display:block;font-weight:400;opacity:.85}
-.tiers{list-style:none;padding:0;margin:1.5rem 0 2rem;max-width:520px}
-.tiers li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid rgba(255,246,214,.35);font-weight:600}
-.tiers span:last-child{color:var(--yellow);white-space:nowrap}
+.progress{max-width:600px;margin:1.5rem 0}
+.bar{height:28px;border-radius:999px;background:#fff3d0;border:4px solid var(--ink);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun)}
+.progress p{margin:.5rem 0 0}
+.progress small{display:block;font-size:1.05rem}
+.tiers{list-style:none;padding:0;margin:1.5rem 0;max-width:520px}
+.tiers li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:3px dotted #fff3d0}
+.tiers span:last-child{white-space:nowrap;color:var(--sun)}
+.red .btn{border-color:var(--sun);color:var(--sun)}
+.red .btn.off{background:var(--sun);color:var(--ink);border-color:var(--ink)}
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.75rem}
-.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--deep);display:block}
-
-footer{background:var(--deep);padding:2.5rem 0;font-size:1rem}
-footer .wrap{display:flex;gap:1.5rem 3rem;justify-content:space-between;flex-wrap:wrap}
-footer h3{font-size:2rem;color:var(--yellow);margin-bottom:.5rem}
-footer address{font-style:normal}
+footer{padding:2rem 0;text-align:center;background:var(--sun)}
+footer a{color:var(--cherry);font-weight:700}
+footer small{display:block;margin-top:.3rem;font-size:1.05rem}
 </style>
 </head>
 <body>
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <b>TENT PLAY</b>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#tickets">Tickets</a></li>
-      <li><a href="#team">Team</a></li>
-      <li><a href="#support">Support</a></li>
-      <li><a href="#photos">Photos</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+  </filter>
+</svg>
+
+<nav class="menu" id="menu" aria-label="Main">
+  <button type="button" id="mb" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a href="#about">About</a>
+  <a href="#tickets">Tickets</a>
+  <a href="#team">Team</a>
+  <a href="#support">Give</a>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
+<header class="show" aria-roledescription="carousel" aria-label="Tent Play production photos">
+  <img class="slide on" src="images/production/01.png" alt="Tent Play production photo">
+  <img class="slide" src="images/production/02.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/03.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/04.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/05.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/06.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/07.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/08.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/09.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/10.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/11.png" alt="Tent Play production photo" loading="lazy">
+  <img class="slide" src="images/production/12.png" alt="Tent Play production photo" loading="lazy">
+  <button type="button" class="pp" id="pp" aria-label="Pause slideshow">Pause</button>
+  <div class="cap wrap">
     <h1><span>Tent</span><span>Play</span></h1>
     <p class="tag">An immersive, heartfelt theatre-clown-experience-show-celebration.</p>
-    <p class="by">A new play by Julia Proctor</p>
-    <div class="facts">
-      <div>June 11–27, 2027<small>5–6 performances over three weeks</small></div>
-      <div><a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater</a><small>A.R.T./New York Theaters, 503 W 53rd St</small></div>
-      <div>$20–$40<small>Tiered, affordable tickets</small></div>
-    </div>
-    <div class="btns">
-      <a class="btn fill" href="#tickets">Get tickets</a>
-      <a class="btn" href="DONATE_LINK_HERE">Donate</a>
-      <a class="btn" href="https://www.instagram.com/tent.play/">Instagram</a>
-      <a class="btn" href="CLOWN_GYM_LINK_HERE">Clown Gym</a>
-    </div>
   </div>
 </header>
 
-<section id="about" class="yellow">
+<div class="wrap">
+  <div class="facts">
+    <div>A new play by Julia Proctor</div>
+    <div>June 11–27, 2027<small>5–6 performances over three weeks</small></div>
+    <div><a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater</a><small>503 W 53rd St, New York</small></div>
+    <div>$20–$40<small>Tiered, affordable tickets</small></div>
+  </div>
+  <div class="btns">
+    <a class="btn fill" href="#tickets">Tickets</a>
+    <a class="btn" href="#support">Support the show</a>
+    <a class="btn" href="https://www.instagram.com/tent.play/">Instagram</a>
+  </div>
+</div>
+
+<section id="about" class="pink">
   <div class="wrap">
     <h2>Welcome to the tent</h2>
     <p>Women gather monthly in the tent to support, commiserate, and celebrate each other as they move through the ridiculous, painful, heartbreaking, and joyful experience of female biology over the course of their reproductive years.</p>
     <p>Tent Play follows five women from puberty through menopause, and invites the audience to be part of the journey through games and facilitated engagement.</p>
     <p class="invite">In this tent, we are all women and we are all welcome.</p>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2>You're in the play</h2>
-    <p>The show is staged in the round, with the audience as part of the design. Clown-inspired, real-time theatrical games mean every performance is different, depending on who is in the tent that night.</p>
     <div class="games">
       <div><h3>The Game of Womanhood</h3><p>The audience is asked “What else is expected of a woman?” and the company acts out their answers.</p></div>
       <div><h3>The Egg of Guilt</h3><p>Help deliver the egg as a character labors and births her emotional baggage.</p></div>
       <div><h3>Chanting Hemorrhoids</h3><p>Join the chorus. Yes, really.</p></div>
     </div>
-    <p style="margin-top:2.5rem">After every performance, stay for drinks in the lobby. We’ll also host post-show talkbacks, a panel with medical professionals on perimenopause, and talking circles for building community near you.</p>
+    <p style="margin-top:2rem">Every show is staged in the round and is different, depending on who is in the tent that night. Stay after for drinks in the lobby, talkbacks, and a panel with medical professionals on perimenopause.</p>
   </div>
 </section>
 
-<section id="tickets" class="yellow">
+<section id="tickets">
   <div class="wrap">
+    <span class="soon">Coming soon</span><br>
     <h2>Tickets</h2>
-    <p><strong>June 11–27, 2027.</strong> 5–6 performances over three weeks, in the round, for 500+ audience members in total. Tiered pricing from $20 to $40. On-sale date to be announced.</p>
+    <p><strong>June 11–27, 2027.</strong> 5–6 performances over three weeks, in the round. Tiered pricing from $20 to $40. On-sale date to be announced.</p>
     <div class="venue">
       <a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater at A.R.T./New York Theaters</a><br>
       503 West 53rd Street, New York, NY
       <small>Presented as part of <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y Theatre Company’s</a> Women in Theatre (WIT) Festival.</small>
     </div>
-    <div class="btns">
-      <a class="btn" style="background:var(--maroon);color:var(--yellow);border-color:var(--maroon)" href="#contact">Join the mailing list</a>
-      <a class="btn" style="border-color:var(--maroon);color:var(--maroon)" href="https://www.projectytheatre.com/" target="_blank" rel="noopener">WIT Festival at Project Y</a>
-    </div>
+    <div class="btns"><a class="btn" href="https://www.instagram.com/tent.play/">Follow @tent.play for the on-sale date</a></div>
   </div>
 </section>
 
-<section id="team">
+<section id="team" class="pink">
   <div class="wrap">
     <h2>Team</h2>
     <div class="team">
@@ -174,26 +199,17 @@ footer address{font-style:normal}
       <figure><img src="images/char-jones.png" alt="Char Jones" loading="lazy"><h3>Char Jones</h3><p>Creative Producer</p></figure>
       <figure><img src="images/mia-goldammer.png" alt="Mia Goldammer" loading="lazy"><h3>Mia Goldammer</h3><p>Associate Producer</p></figure>
       <figure><img src="images/cece-lebowe.png" alt="Cece Lebowe" loading="lazy"><h3>Cece Lebowe</h3><p>Associate Producer</p></figure>
-      <figure><div class="join"><h3>Want to join us?</h3><a href="#contact">Get in touch</a></div></figure>
+      <figure><div class="join"><h3>Want to join us?</h3><a href="https://www.instagram.com/tent.play/">DM us on Instagram</a></div></figure>
     </div>
     <div class="bio">
       <h3>About Julia Proctor</h3>
-      <p>Founding Director of <a href="CLOWN_GYM_LINK_HERE">Clown Gym</a>, NYU Tisch Drama faculty member, and co-founding producer of PhysFestNYC. Her work explores theatrical clown, physical comedy, and the possibilities of playful, participatory performance. Tent Play is her first scripted play, bringing together more than a decade of experience creating ensemble-driven, audience-centered theatre. She is a mother, a clown, a teacher, an artist, a writer, and a woman.</p>
-      <a class="btn" href="CLOWN_GYM_LINK_HERE">Visit Clown Gym</a>
+      <p>Founding Director of <a href="https://www.clowngym.com/" target="_blank" rel="noopener">Clown Gym</a>, NYU Tisch Drama faculty member, and co-founding producer of PhysFestNYC. Her work explores theatrical clown, physical comedy, and the possibilities of playful, participatory performance. Tent Play is her first scripted play, bringing together more than a decade of experience creating ensemble-driven, audience-centered theatre. She is a mother, a clown, a teacher, an artist, a writer, and a woman.</p>
+      <a class="btn fill" href="https://www.clowngym.com/" target="_blank" rel="noopener">Visit Clown Gym</a>
     </div>
   </div>
 </section>
 
-<section id="history" class="yellow">
-  <div class="wrap">
-    <h2>Development</h2>
-    <p><strong>Summer 2026:</strong> A sold-out first-draft public reading, directed by Justine Williams as part of <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y’s</a> Women in Theatre Festival.</p>
-    <p><strong>January 2027:</strong> A week-long script development workshop to deepen the script, explore the characters, and refine the physical comedy and audience participation.</p>
-    <p><strong>June 11–27, 2027:</strong> The first full-scale run, as part of Project Y’s WIT Festival at The Gural Theater: six performers, in the round, with a full design team.</p>
-  </div>
-</section>
-
-<section id="support">
+<section id="support" class="red">
   <div class="wrap">
     <h2>Help us build the tent</h2>
     <p>The reading and the workshop are fully funded. Your gift helps make the June 2027 run happen. Donors receive perks including seats and merch.</p>
@@ -208,56 +224,32 @@ footer address{font-style:normal}
       <li><span>Patron / Angel</span><span>$100–$499</span></li>
       <li><span>Friend of the Show</span><span>$25–$99</span></li>
     </ul>
-    <div class="btns"><a class="btn fill" href="DONATE_LINK_HERE">Donate</a></div>
-    <p style="margin-top:1.5rem">Can’t give? We need volunteers, ushers, and coordinators, and we’re still seeking a few key creatives. Email Julia or Char, follow <a href="https://www.instagram.com/tent.play/">@tent.play</a>, share the link, and learn about our period equity work with our community engagement team.</p>
+    <div class="btns"><span class="btn off" role="link" aria-disabled="true">GiveButter Coming Soon</span></div>
+    <p>Can’t give? We need volunteers, ushers, and coordinators. Follow <a href="https://www.instagram.com/tent.play/">@tent.play</a> and share the link.</p>
   </div>
 </section>
 
-<section id="photos" class="yellow">
+<footer>
   <div class="wrap">
-    <h2>Production photos</h2>
-    <div class="gallery">
-      <img src="images/production/01.png" alt="Tent Play production photo 1" loading="lazy">
-      <img src="images/production/02.png" alt="Tent Play production photo 2" loading="lazy">
-      <img src="images/production/03.png" alt="Tent Play production photo 3" loading="lazy">
-      <img src="images/production/04.png" alt="Tent Play production photo 4" loading="lazy">
-      <img src="images/production/05.png" alt="Tent Play production photo 5" loading="lazy">
-      <img src="images/production/06.png" alt="Tent Play production photo 6" loading="lazy">
-      <img src="images/production/07.png" alt="Tent Play production photo 7" loading="lazy">
-      <img src="images/production/08.png" alt="Tent Play production photo 8" loading="lazy">
-      <img src="images/production/09.png" alt="Tent Play production photo 9" loading="lazy">
-      <img src="images/production/10.png" alt="Tent Play production photo 10" loading="lazy">
-      <img src="images/production/11.png" alt="Tent Play production photo 11" loading="lazy">
-      <img src="images/production/12.png" alt="Tent Play production photo 12" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <div>
-      <h3>Contact</h3>
-      <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a><br>
-      <a href="https://www.instagram.com/tent.play/">@tent.play</a>
-    </div>
-    <div>
-      <h3>Venue</h3>
-      <address>
-        <a href="https://www.google.com/maps/search/?api=1&query=The+Gural+Theater+503+West+53rd+Street+New+York+NY" target="_blank" rel="noopener">The Gural Theater at A.R.T./New York Theaters</a><br>
-        503 West 53rd Street, New York, NY
-      </address>
-    </div>
-    <div>
-      <h3>Presented with</h3>
-      <address>
-        <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y Theatre Company</a><br>
-        520 8th Avenue, Suite 353<br>
-        New York, NY 10018
-      </address>
-    </div>
-    <div>Tent Play &copy; 2027 Julia Proctor</div>
+    <a href="https://www.instagram.com/tent.play/">@tent.play</a>
+    <small>Presented with <a href="https://www.projectytheatre.com/" target="_blank" rel="noopener">Project Y Theatre Company</a> · Tent Play &copy; 2027 Julia Proctor</small>
   </div>
 </footer>
 
+<script>
+(function(){
+  var s=document.querySelectorAll('.slide'),b=document.getElementById('pp'),i=0,t=null;
+  function go(n){s[i].classList.remove('on');i=n%s.length;s[i].classList.add('on')}
+  function play(){t=setInterval(function(){go(i+1)},4000);b.textContent='Pause';b.setAttribute('aria-label','Pause slideshow')}
+  function stop(){clearInterval(t);t=null;b.textContent='Play';b.setAttribute('aria-label','Play slideshow')}
+  b.addEventListener('click',function(){t?stop():play()});
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){stop()}else{play()}
+  var m=document.getElementById('menu'),mb=document.getElementById('mb');
+  function tog(o){m.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'}
+  mb.addEventListener('click',function(){tog(!m.classList.contains('open'))});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')tog(false)});
+})();
+</script>
 </body>
 </html>
