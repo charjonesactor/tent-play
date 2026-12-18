@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{--sun:#ffd23f;--cherry:#d6173f;--pink:#ff6fa5;--blush:#ffe3ec;--ink:#3d0614}
+:root{--sun:#ffd23f;--cherry:#d6173f;--pink:#ffc2da;--rose:#ff8fbd;--blush:#ffe8f1;--ink:#3d0614}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -24,9 +24,9 @@ h1,h2,h3{font-family:'Londrina Solid','Arial Rounded MT Bold',sans-serif;font-we
 .wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
 section{padding:4.5rem 0;scroll-margin-top:0}
 p{max-width:58ch;margin:0 0 1rem}
-h2{font-size:clamp(3rem,9vw,5.5rem);color:var(--cherry);margin-bottom:1.75rem;display:inline-block;padding-bottom:.3rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q12 0 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23ff6fa5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 12px no-repeat}
+h2{font-size:clamp(3rem,9vw,5.5rem);color:var(--cherry);margin-bottom:1.75rem;display:inline-block;padding-bottom:.3rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q12 0 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23ff8fbd' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 12px no-repeat}
 .pink{background:var(--pink)}
-.pink h2{color:var(--sun);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q12 0 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23d6173f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.pink h2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q12 0 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23ffd23f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
 .red{background:var(--cherry);color:#fff3d0}
 .red h2{color:var(--sun)}
 
@@ -51,15 +51,26 @@ h2{font-size:clamp(3rem,9vw,5.5rem);color:var(--cherry);margin-bottom:1.75rem;di
 }
 @media (prefers-reduced-motion:reduce){.menu a,.menu>button{transition:none}}
 
-/* slideshow */
-.show{position:relative;height:100vh;min-height:460px;max-height:820px;background:var(--cherry);overflow:hidden}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+/* scalloped edges */
+.pink,.red{position:relative}
+.pink::before,.red::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;background:radial-gradient(circle at 16px 0,var(--sc,#ffd23f) 15px,transparent 16px) 0 0/32px 16px repeat-x}
+.red{--sc:#ffc2da}
+
+/* hero with corner photos */
+.hero{position:relative;min-height:100svh;background:var(--pink);display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1rem 5rem;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(circle at 16px 16px,var(--sun) 15px,transparent 16px) 0 0/32px 16px repeat-x}
+.hero h1{font-size:clamp(5.5rem,22vw,15rem);color:var(--cherry);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;display:flex;flex-direction:column;align-items:center;text-shadow:6px 6px 0 var(--sun)}
+.hero .tag{color:var(--ink);font-size:clamp(1.2rem,2.6vw,1.7rem);margin:1rem auto 0;max-width:28ch}
+.ph{position:absolute;width:clamp(105px,23vw,250px);aspect-ratio:1;z-index:1}
+.ph::before{content:"";position:absolute;inset:0;border-radius:26px;background:var(--c);transform:translate(12px,12px)}
+.ph .fr{position:absolute;inset:0;border-radius:26px;border:4px solid var(--ink);overflow:hidden;background:var(--blush)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
 .slide.on{opacity:1}
-.show::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(61,6,20,.8),rgba(61,6,20,0) 55%)}
-.cap{position:absolute;z-index:2;left:0;right:0;bottom:1.5rem}
-.show h1{font-size:clamp(6rem,24vw,15rem);color:var(--sun);-webkit-text-stroke:3px var(--cherry);paint-order:stroke fill;display:flex;gap:.25em;flex-wrap:wrap}
-.tag{color:#fff3d0;font-size:clamp(1.2rem,2.6vw,1.6rem);margin:.5rem 0 0}
-.pp{position:absolute;z-index:3;top:1.1rem;left:1.1rem;font:inherit;font-size:1rem;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:.2rem .9rem;cursor:pointer}
+.ph1{--c:var(--sun);top:1.2rem;left:1.2rem;transform:rotate(-5deg)}
+.ph2{--c:var(--cherry);top:6.5rem;right:1.6rem;transform:rotate(4deg)}
+.ph3{--c:var(--cherry);bottom:2.4rem;left:1.6rem;transform:rotate(4deg)}
+.ph4{--c:var(--sun);bottom:2rem;right:1.6rem;transform:rotate(-4deg)}
+.pp{position:absolute;z-index:3;left:50%;bottom:1.4rem;transform:translateX(-50%);font:inherit;font-size:1rem;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:.15rem .9rem;cursor:pointer}
 
 .facts{display:flex;gap:1rem 2.5rem;flex-wrap:wrap;padding:2rem 0 1rem}
 .facts div{border-left:5px solid var(--cherry);padding-left:.8rem}
@@ -127,24 +138,16 @@ footer small{display:block;margin-top:.3rem;font-size:1.05rem}
   <a href="#support">Give</a>
 </nav>
 
-<header class="show" aria-roledescription="carousel" aria-label="Tent Play production photos">
-  <img class="slide on" src="images/production/01.png" alt="Tent Play production photo">
-  <img class="slide" src="images/production/02.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/03.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/04.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/05.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/06.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/07.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/08.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/09.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/10.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/11.png" alt="Tent Play production photo" loading="lazy">
-  <img class="slide" src="images/production/12.png" alt="Tent Play production photo" loading="lazy">
-  <button type="button" class="pp" id="pp" aria-label="Pause slideshow">Pause</button>
-  <div class="cap wrap">
+<header class="hero" aria-label="Tent Play">
+  <div class="ph ph1" aria-hidden="true"><div class="fr"><img class="slide on" src="images/production/01.png" alt="Tent Play production photo"><img class="slide" src="images/production/05.png" alt="Tent Play production photo" loading="lazy"><img class="slide" src="images/production/09.png" alt="Tent Play production photo" loading="lazy"></div></div>
+  <div class="ph ph2" aria-hidden="true"><div class="fr"><img class="slide on" src="images/production/02.png" alt="Tent Play production photo"><img class="slide" src="images/production/06.png" alt="Tent Play production photo" loading="lazy"><img class="slide" src="images/production/10.png" alt="Tent Play production photo" loading="lazy"></div></div>
+  <div class="ph ph3" aria-hidden="true"><div class="fr"><img class="slide on" src="images/production/03.png" alt="Tent Play production photo"><img class="slide" src="images/production/07.png" alt="Tent Play production photo" loading="lazy"><img class="slide" src="images/production/11.png" alt="Tent Play production photo" loading="lazy"></div></div>
+  <div class="ph ph4" aria-hidden="true"><div class="fr"><img class="slide on" src="images/production/04.png" alt="Tent Play production photo"><img class="slide" src="images/production/08.png" alt="Tent Play production photo" loading="lazy"><img class="slide" src="images/production/12.png" alt="Tent Play production photo" loading="lazy"></div></div>
+  <div>
     <h1><span>Tent</span><span>Play</span></h1>
     <p class="tag">An immersive, heartfelt theatre-clown-experience-show-celebration.</p>
   </div>
+  <button type="button" class="pp" id="pp" aria-label="Pause photos">Pause</button>
 </header>
 
 <div class="wrap">
@@ -238,11 +241,12 @@ footer small{display:block;margin-top:.3rem;font-size:1.05rem}
 
 <script>
 (function(){
-  var s=document.querySelectorAll('.slide'),b=document.getElementById('pp'),i=0,t=null;
-  function go(n){s[i].classList.remove('on');i=n%s.length;s[i].classList.add('on')}
-  function play(){t=setInterval(function(){go(i+1)},4000);b.textContent='Pause';b.setAttribute('aria-label','Pause slideshow')}
-  function stop(){clearInterval(t);t=null;b.textContent='Play';b.setAttribute('aria-label','Play slideshow')}
-  b.addEventListener('click',function(){t?stop():play()});
+  var fr=document.querySelectorAll('.ph .fr'),b=document.getElementById('pp'),t=[],run=false;
+  var st=[].map.call(fr,function(f){return{s:f.querySelectorAll('.slide'),i:0}});
+  function adv(o){o.s[o.i].classList.remove('on');o.i=(o.i+1)%o.s.length;o.s[o.i].classList.add('on')}
+  function play(){run=true;st.forEach(function(o,k){t.push(setTimeout(function(){t.push(setInterval(function(){adv(o)},4000))},k*1000))});b.textContent='Pause';b.setAttribute('aria-label','Pause photos')}
+  function stop(){run=false;t.forEach(function(x){clearTimeout(x);clearInterval(x)});t=[];b.textContent='Play';b.setAttribute('aria-label','Play photos')}
+  b.addEventListener('click',function(){run?stop():play()});
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){stop()}else{play()}
   var m=document.getElementById('menu'),mb=document.getElementById('mb');
   function tog(o){m.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'}
